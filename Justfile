@@ -322,8 +322,27 @@ termux_host := "u0_a253@192.168.1.13"
 termux_port := "8022"
 termux_dir  := "noipclient"
 
-# Deploy aarch64 binary to Termux over SCP
-deploy-termux: (termux "aarch64-linux-android")
-    scp -P {{termux_port}} \
-        target/aarch64-linux-android/release/{{bin}} \
-        {{termux_host}}:{{termux_dir}}/{{bin}}
+# === Termux: remote control ===
+remote-start:
+    ssh -p {{termux_port}} {{termux_host}} 'cd ~/{{termux_dir}} && ./noipctl.sh start'
+
+remote-restart:
+    ssh -p {{termux_port}} {{termux_host}} 'cd ~/{{termux_dir}} && ./noipctl.sh restart'
+
+remote-stop:
+    ssh -p {{termux_port}} {{termux_host}} 'cd ~/{{termux_dir}} && ./noipctl.sh stop'
+
+remote-status:
+    ssh -p {{termux_port}} {{termux_host}} 'cd ~/{{termux_dir}} && ./noipctl.sh status'
+
+remote-log:
+    ssh -p {{termux_port}} {{termux_host}} 'cd ~/{{termux_dir}} && ./noipctl.sh log'
+
+deploy-termux:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    ssh -p {{termux_port}} {{termux_host}} 'cd ~/{{termux_dir}} && ./noipctl.sh stop' || true
+    tar -xzf dist/{{bin}}-{{version}}-aarch64-linux-android.tar.gz -C /tmp
+    scp -P {{termux_port}} /tmp/{{bin}} {{termux_host}}:{{termux_dir}}/{{bin}}
+    rm -f /tmp/{{bin}}
+    ssh -p {{termux_port}} {{termux_host}} 'cd ~/{{termux_dir}} && ./noipctl.sh start'
