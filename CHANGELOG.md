@@ -1,5 +1,26 @@
 # Changelog
 
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.3.1] - 2026-11-29
+
+### Changed
+
+- Cargo update
+- Implemented update notifications. The client now checks GitHub’s latest release at most once per day, logs a notice when a newer version is available, and sends it through the configured notification channel. It remembers which release it announced to avoid repeating the same notice. Checks are enabled by default, can be disabled with check_for_updates = false, and are skipped in dry-run mode.
+- Update with new feature update notify
+- Added the new-version notice as the last line of Telegram status messages:
+- 0.3.1
+- Cargo fmt and clippy
+- Merge pull request #15 from waldirborbajr/update_notify
+- Justfile deploy
+- Deploy
+
+# Changelog
+
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
